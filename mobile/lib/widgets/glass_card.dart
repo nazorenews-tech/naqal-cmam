@@ -18,7 +18,7 @@ class GlassCard extends StatelessWidget {
     final content = Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: AuraTheme.bgSurface.withOpacity(0.85),
+        color: AuraTheme.bgSurface.withValues(alpha: 0.85),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AuraTheme.glassBorder),
       ),
