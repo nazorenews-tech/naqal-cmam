@@ -47,6 +47,14 @@ jobs:
       - name: Run unit & widget tests
         run: flutter test
 
+      - name: Ensure Android Gradle scaffold exists
+        run: |
+          if [ ! -f "android/gradlew" ]; then
+            cp android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml.bak
+            flutter create --platforms=android --org com.aura.aicamera .
+            cp /tmp/AndroidManifest.xml.bak android/app/src/main/AndroidManifest.xml
+          fi
+
       - name: Build Debug APK
         run: |
           flutter build apk --debug \
