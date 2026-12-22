@@ -234,7 +234,7 @@ class _ProCameraScreenState extends State<ProCameraScreen> {
   Future<void> _cycleFlash() async {
     final ctrl = _controller;
     if (ctrl == null || _caps?.supportsFlash != true) return;
-    final order = [
+    const order = [
       FlashMode.off,
       FlashMode.auto,
       FlashMode.always,
@@ -331,6 +331,7 @@ class _ProCameraScreenState extends State<ProCameraScreen> {
     final ctrl = _controller;
     if (ctrl == null || !ctrl.value.isInitialized || _busy) return;
 
+    final repo = context.read<PhotoRepository>();
     setState(() => _busy = true);
     try {
       if (_timerSeconds > 0) {
@@ -339,11 +340,11 @@ class _ProCameraScreenState extends State<ProCameraScreen> {
           setState(() => _countdown = s);
           await Future<void>.delayed(const Duration(seconds: 1));
         }
-        if (mounted) setState(() => _countdown = 0);
+        if (!mounted) return;
+        setState(() => _countdown = 0);
       }
 
       HapticFeedback.heavyImpact();
-      final repo = context.read<PhotoRepository>();
 
       if (_mode == CameraMode.burst) {
         for (int i = 0; i < 3; i++) {
@@ -527,7 +528,7 @@ class _ProCameraScreenState extends State<ProCameraScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                     ),
                     onPressed: () {
-                      final values = AspectGuide.values;
+                      const values = AspectGuide.values;
                       setState(() {
                         _aspectGuide = values[
                             (values.indexOf(_aspectGuide) + 1) % values.length];
